@@ -1,4 +1,5 @@
 from flask import Flask
+from tabulate import tabulate
 
 app = Flask(__name__)
 
@@ -12,8 +13,5 @@ ROOMS = [
 
 @app.route("/")
 def main():
-    print(f"{'Room':<6} {'Floor':<7} {'Status':<12}")
-    print("-" * 27)
-    for r in ROOMS:
-        print(f"{r['room']:<6} {r['floor']:<7} {r['status']:<12}")
+    print(tabulate(ROOMS, headers="keys", tablefmt="grid"))
     return("RT Tracker")
