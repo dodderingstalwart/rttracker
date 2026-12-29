@@ -4,9 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=appuser
+User=rttracker
 WorkingDirectory=/opt/rttracker
-ExecStart=/usr/bin/python3 /opt/rttracker/rttracker.py
+ExecStart=/opt/rttracker/.venv/bin/activate /opt/rttracker/rttracker.py
 Restart=on-failure
 RestartSec=6
 
